@@ -15,3 +15,9 @@ index d88fdb1..2e83cb0 100644
 -        shprint(sh.bash, '-c', (
 -            "source venv/bin/activate && pip install -U pip"
 -        ), _env=copy.copy(base_env))
+diff --git a/pythonforandroid/bootstraps/_sdl_common/build/templates/AndroidManifest.tmpl.xml b/pythonforandroid/bootstraps/_sdl_common/build/templates/AndroidManifest.tmpl.xml
+--- a/pythonforandroid/bootstraps/_sdl_common/build/templates/AndroidManifest.tmpl.xml
++++ b/pythonforandroid/bootstraps/_sdl_common/build/templates/AndroidManifest.tmpl.xml
+@@ -58 +58 @@
+-                  android:hardwareAccelerated="true"
++                  android:hardwareAccelerated="false"
