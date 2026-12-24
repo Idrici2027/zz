@@ -172,9 +172,13 @@ class ZApp(App):
 
     def _styled_button(self, text: str, *, accent: bool = False, size_hint_x=1):
         button = Button(
-            text=display_line(text), font_name=FONT, font_size=sp(14),
-            color=(1, 1, 1, 1), size_hint_x=size_hint_x,
-            background_normal="", background_down="",
+            text=display_line(text),
+            font_name=FONT,
+            font_size=sp(14),
+            color=(1, 1, 1, 1),
+            size_hint_x=size_hint_x,
+            background_normal="",
+            background_down="",
             background_color=(0.42, 0.025, 0.04, 1) if accent else (0.075, 0.075, 0.085, 1),
         )
         return button
@@ -182,14 +186,23 @@ class ZApp(App):
     def _header(self):
         header = BoxLayout(size_hint_y=None, height=dp(58), spacing=dp(8), padding=(dp(5), 0))
         title = Label(
-            text="AGENT Z", font_name=FONT, font_size=sp(25), bold=True,
-            color=(0.94, 0.93, 0.91, 1), size_hint_x=0.62,
-            halign="left", valign="middle",
+            text="AGENT Z",
+            font_name=FONT,
+            font_size=sp(25),
+            bold=True,
+            color=(0.94, 0.93, 0.91, 1),
+            size_hint_x=0.62,
+            halign="left",
+            valign="middle",
         )
         title.bind(size=title.setter("text_size"))
         mark = Label(
-            text="Z  /  INTELLIGENT AGENT", font_name=FONT, font_size=sp(10),
-            color=(0.86, 0.12, 0.16, 1), halign="right", valign="middle",
+            text="Z  /  INTELLIGENT AGENT",
+            font_name=FONT,
+            font_size=sp(10),
+            color=(0.86, 0.12, 0.16, 1),
+            halign="right",
+            valign="middle",
         )
         mark.bind(size=mark.setter("text_size"))
         header.add_widget(title)
@@ -200,8 +213,13 @@ class ZApp(App):
         panel = BoxLayout(orientation="vertical", size_hint_y=None, height=dp(178), spacing=dp(7))
         hero = Label(
             text=display_line("‏من الظل… إلى التنفيذ\nالعقل المحلي • خادم إدريسي • أدوات الهاتف"),
-            font_name=FONT, font_size=sp(13), color=(0.72, 0.72, 0.75, 1),
-            size_hint_y=None, height=dp(45), halign="center", valign="middle",
+            font_name=FONT,
+            font_size=sp(13),
+            color=(0.72, 0.72, 0.75, 1),
+            size_hint_y=None,
+            height=dp(45),
+            halign="center",
+            valign="middle",
         )
         hero.bind(size=hero.setter("text_size"))
         panel.add_widget(hero)
