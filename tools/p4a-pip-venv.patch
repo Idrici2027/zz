@@ -19,5 +19,5 @@ diff --git a/pythonforandroid/bootstraps/_sdl_common/build/templates/AndroidMani
 --- a/pythonforandroid/bootstraps/_sdl_common/build/templates/AndroidManifest.tmpl.xml
 +++ b/pythonforandroid/bootstraps/_sdl_common/build/templates/AndroidManifest.tmpl.xml
 @@ -58 +58 @@
--                  android:hardwareAccelerated="true"
-+                  android:hardwareAccelerated="false"
+-                 android:hardwareAccelerated="true"
++                 android:hardwareAccelerated="false"
