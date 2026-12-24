@@ -1,0 +1,4 @@
+# Build-time tools only; not bundled as AGENT Z intelligence.
+buildozer==1.5.0
+Cython==3.3.2
+setuptools==84.2.1

@@ -1,0 +1,37 @@
+{
+  "android": {
+    "android_api": "27",
+    "android_archs": "arm64-v8a, armeabi-v7a",
+    "android_minapi": "27",
+    "android_ndk": "28c",
+    "available": true,
+    "p4a_commit": "58d21141f17c889bf8585f5665921d72028f8831",
+    "runtime_requirements": "python3==3.12.3,hostpython3==3.12.3,kivy==2.3.1"
+  },
+  "captured_at_utc": "2026-12-21T18:29:04.662018+00:00",
+  "git_commit": "a5f4ae04122004f47f954c1c23fd125ff0216843",
+  "git_dirty": true,
+  "host": {
+    "machine": "aarch64",
+    "system": "Linux"
+  },
+  "input_sha256": {
+    "buildozer.spec": "c38e5b0904300b33e2800078e3a57d25ab4a491fb9143afe2f150a389b4c71bc",
+    "pyproject.toml": "a3a1996e3d283a4152d57f3634ac7c3fcf737f210135e2e2973561a5f6cf2d40",
+    "requirements-build.txt": "6cc8aba0905536087c2d48b55a135ef8fc00a8e6b7bb1f5c10dd4c11d506cb77",
+    "requirements-dev.txt": "77f90a36a623eaa7a5a5251964fb2a57f1a3ed82aff00ff02e8e925867661578"
+  },
+  "p4a_checkout_commit": null,
+  "python": {
+    "implementation": "CPython",
+    "version": "3.12.3"
+  },
+  "schema_version": 1,
+  "secret_policy": "No environment variables, credentials, or file contents are collected.",
+  "tools": {
+    "adb": null,
+    "buildozer": "\u001b[0m\u001b[1;34m# Check configuration tokens\u001b[0m",
+    "cython": "Cython version 3.3.2",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17"
+  }
+}

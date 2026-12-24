@@ -1,0 +1,160 @@
+name: Build Z AI Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-android-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-apk:
+    name: Build debug APK
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.3"
+          cache: pip
+          cache-dependency-path: requirements-build.txt
+
+      - name: Install Android build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            autoconf \
+            cmake \
+            libffi-dev \
+            libltdl-dev \
+            libncurses5-dev \
+            libncursesw5-dev \
+            libssl-dev \
+            libtinfo5 \
+            libtool \
+            pkg-config \
+            unzip \
+            zip \
+            zlib1g-dev
+
+      - name: Install pinned Buildozer tools
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install -r requirements-build.txt
+          buildozer --version
+
+      - name: Cache Buildozer and Android SDK/NDK
+        uses: actions/cache@v4
+        with:
+          path: |
+            .buildozer
+            ~/.buildozer
+          key: ${{ runner.os }}-android-${{ hashFiles('buildozer.spec', 'requirements-build.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-android-
+
+      - name: Prepare pinned p4a source with pip/venv patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          p4a_dir=".buildozer/android/platform/p4a-source"
+          p4a_commit="$(python -c 'import configparser; c=configparser.ConfigParser(); c.read("buildozer.spec"); print(c.get("app", "p4a.commit"))')"
+          rm -rf "$p4a_dir"
+          git clone --quiet https://github.com/kivy/python-for-android.git "$p4a_dir"
+          git -C "$p4a_dir" checkout --quiet --detach "$p4a_commit"
+          test "$(git -C "$p4a_dir" rev-parse HEAD)" = "$p4a_commit"
+          git -C "$p4a_dir" apply --unidiff-zero "$GITHUB_WORKSPACE/tools/p4a-pip-venv.patch"
+          git -C "$p4a_dir" diff --check
+          grep -F -- "'--clear', 'venv'" "$p4a_dir/pythonforandroid/build.py"
+          if grep -F 'pip install -U pip' "$p4a_dir/pythonforandroid/build.py"; then
+            echo "Unexpected pip self-upgrade remains in pinned p4a source" >&2
+            exit 1
+          fi
+
+      - name: Record reproducible build context
+        run: python tools/build_snapshot.py --output build-context.json
+
+      - name: Add the server key from repository secrets
+        env:
+          IDRICI_API_KEY: ${{ secrets.IDRICI_API_KEY }}
+        run: |
+          if [[ -z "$IDRICI_API_KEY" ]]; then
+            echo "::warning::IDRICI_API_KEY secret is not set; the server may answer 401"
+          fi
+          printf '%s' "$IDRICI_API_KEY" > server_key.txt
+
+      - name: Build debug APK
+        shell: bash
+        run: |
+          set -o pipefail
+          touch build-android.log
+          buildozer -v android debug < <(yes) 2>&1 | tee build-android.log
+
+      - name: Sign APK for Android installation
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          apks=(bin/*.apk)
+          if (( ${#apks[@]} == 0 )); then
+            echo "Buildozer completed without producing an APK in bin/" >&2
+            exit 1
+          fi
+          apksigner="$(find "$HOME/.buildozer/android/platform/android-sdk/build-tools" -type f -name apksigner -print | sort -V | tail -n 1)"
+          if [[ -z "$apksigner" ]]; then
+            echo "Android apksigner was not found" >&2
+            exit 1
+          fi
+          keystore="$RUNNER_TEMP/agent-z-debug.keystore"
+          keytool -genkeypair -noprompt \
+            -keystore "$keystore" \
+            -storepass android \
+            -keypass android \
+            -alias androiddebugkey \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA -keysize 2048 -validity 10000
+          for apk in "${apks[@]}"; do
+            signed="${apk%.apk}-signed.apk"
+            "$apksigner" sign \
+              --ks "$keystore" \
+              --ks-pass pass:android \
+              --key-pass pass:android \
+              --ks-key-alias androiddebugkey \
+              --out "$signed" "$apk"
+            mv "$signed" "$apk"
+            "$apksigner" verify --verbose "$apk"
+          done
+
+      - name: Upload APK file
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-z-android-apk
+          path: bin/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload build log and context after a failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-z-android-build-diagnostics
+          path: |
+            build-android.log
+            build-context.json
+          if-no-files-found: warn
+          retention-days: 14

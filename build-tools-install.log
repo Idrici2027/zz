@@ -1,0 +1,50 @@
+Collecting buildozer==1.5.0 (from -r requirements-build.txt (line 2))
+  Downloading buildozer-1.5.0-py3-none-any.whl.metadata (139 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 139.8/139.8 kB 43.2 MB/s eta 0:00:00
+Collecting Cython==3.3.2 (from -r requirements-build.txt (line 3))
+  Downloading cython-3.3.2-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (5.0 kB)
+Collecting setuptools==84.2.1 (from -r requirements-build.txt (line 4))
+  Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting pexpect (from buildozer==1.5.0->-r requirements-build.txt (line 2))
+  Downloading pexpect-4.9.0-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting virtualenv (from buildozer==1.5.0->-r requirements-build.txt (line 2))
+  Downloading virtualenv-21.19.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting sh (from buildozer==1.5.0->-r requirements-build.txt (line 2))
+  Downloading sh-2.4.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting ptyprocess>=0.5 (from pexpect->buildozer==1.5.0->-r requirements-build.txt (line 2))
+  Downloading ptyprocess-0.7.0-py2.py3-none-any.whl.metadata (1.3 kB)
+Collecting distlib<1,>=0.4.3 (from virtualenv->buildozer==1.5.0->-r requirements-build.txt (line 2))
+  Downloading distlib-0.4.5-py2.py3-none-any.whl.metadata (5.3 kB)
+Collecting filelock<5,>=3.24.2 (from virtualenv->buildozer==1.5.0->-r requirements-build.txt (line 2))
+  Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting packaging>=26.3 (from virtualenv->buildozer==1.5.0->-r requirements-build.txt (line 2))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting platformdirs<5,>=4.4 (from virtualenv->buildozer==1.5.0->-r requirements-build.txt (line 2))
+  Downloading platformdirs-4.16.0-py3-none-any.whl.metadata (5.7 kB)
+Collecting python-discovery>=1.9.2 (from virtualenv->buildozer==1.5.0->-r requirements-build.txt (line 2))
+  Downloading python_discovery-1.9.15-py3-none-any.whl.metadata (4.2 kB)
+Downloading buildozer-1.5.0-py3-none-any.whl (86 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.9/86.9 kB 33.0 MB/s eta 0:00:00
+Downloading cython-3.3.2-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 165.7 MB/s eta 0:00:00
+Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 131.7 MB/s eta 0:00:00
+Downloading pexpect-4.9.0-py2.py3-none-any.whl (63 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.8/63.8 kB 24.8 MB/s eta 0:00:00
+Downloading sh-2.4.0-py3-none-any.whl (48 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.6/48.6 kB 18.6 MB/s eta 0:00:00
+Downloading virtualenv-21.19.0-py3-none-any.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 159.5 MB/s eta 0:00:00
+Downloading distlib-0.4.5-py2.py3-none-any.whl (474 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 474.1/474.1 kB 101.7 MB/s eta 0:00:00
+Downloading filelock-4.7.0-py3-none-any.whl (250 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 251.0/251.0 kB 75.7 MB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 50.1 MB/s eta 0:00:00
+Downloading platformdirs-4.16.0-py3-none-any.whl (95 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.7/95.7 kB 36.5 MB/s eta 0:00:00
+Downloading ptyprocess-0.7.0-py2.py3-none-any.whl (13 kB)
+Downloading python_discovery-1.9.15-py3-none-any.whl (101 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 101.5/101.5 kB 38.2 MB/s eta 0:00:00
+Installing collected packages: ptyprocess, distlib, sh, setuptools, platformdirs, pexpect, packaging, filelock, Cython, python-discovery, virtualenv, buildozer
+Successfully installed Cython-3.3.2 buildozer-1.5.0 distlib-0.4.5 filelock-4.7.0 packaging-26.4 pexpect-4.9.0 platformdirs-4.16.0 ptyprocess-0.7.0 python-discovery-1.9.15 setuptools-84.2.1 sh-2.4.0 virtualenv-21.19.0

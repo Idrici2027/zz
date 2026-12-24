@@ -1,0 +1,162 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "comment": "Direct declared dependency and toolchain inventory only. Not an APK SBOM: the APK has not been built, so transitive/native packaged components and their licenses are not enumerated. NOASSERTION is used where no single package-wide SPDX expression was established.",
+  "creationInfo": {
+    "created": "2026-12-21T23:24:45Z",
+    "creators": [
+      "Tool: AGENT-Z direct SBOM generator"
+    ]
+  },
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://spdx.org/spdxdocs/agent-z-direct-dependencies-2026-12-21",
+  "name": "AGENT Z declared direct dependencies (incomplete; no APK built)",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-CPython",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "PSF-2.0",
+      "name": "CPython",
+      "sourceInfo": "Scope: Android runtime interpreter, pinned as python3 and hostpython3. Official license evidence: https://raw.githubusercontent.com/python/cpython/v3.12.3/LICENSE. Package-level/direct-dependency record only; does not enumerate transitive, bundled, generated, or native APK components.",
+      "versionInfo": "3.12.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-Kivy",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "Kivy",
+      "sourceInfo": "Scope: Android runtime UI dependency. Official license evidence: https://raw.githubusercontent.com/kivy/kivy/2.3.1/LICENSE. Package-level/direct-dependency record only; does not enumerate transitive, bundled, generated, or native APK components.",
+      "versionInfo": "2.3.1"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-python-for-android",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "python-for-android",
+      "sourceInfo": "Scope: Android packaging toolchain; tracked local pip/venv patch applied by workflow. Official license evidence: https://github.com/kivy/python-for-android/blob/58d21141f17c889bf8585f5665921d72028f8831/LICENSE. Package-level/direct-dependency record only; does not enumerate transitive, bundled, generated, or native APK components.",
+      "versionInfo": "58d21141f17c889bf8585f5665921d72028f8831"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-Buildozer",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "Buildozer",
+      "sourceInfo": "Scope: Build-time packaging tool. Official license evidence: https://raw.githubusercontent.com/kivy/buildozer/1.5.0/LICENSE. Package-level/direct-dependency record only; does not enumerate transitive, bundled, generated, or native APK components.",
+      "versionInfo": "1.5.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-Cython",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "Cython",
+      "sourceInfo": "Scope: Build-time native recipe tool. Official license evidence: https://raw.githubusercontent.com/cython/cython/3.3.2/LICENSE.txt. Package-level/direct-dependency record only; does not enumerate transitive, bundled, generated, or native APK components.",
+      "versionInfo": "3.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-setuptools",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "setuptools",
+      "sourceInfo": "Scope: Build-time compatibility tool. Official license evidence: https://pypi.org/project/setuptools/84.2.1/. Package-level/direct-dependency record only; does not enumerate transitive, bundled, generated, or native APK components.",
+      "versionInfo": "84.2.1"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-Ruff",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "Ruff",
+      "sourceInfo": "Scope: Development and CI only; not bundled into the APK. Official license evidence: https://raw.githubusercontent.com/astral-sh/ruff/0.11.4/LICENSE. Package-level/direct-dependency record only; does not enumerate transitive, bundled, generated, or native APK components.",
+      "versionInfo": "0.11.4"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-Android-SDK-Platform",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "Android SDK Platform",
+      "sourceInfo": "Scope: Declared Android compile/target platform; minimum supported API is 27; build not yet verified. Official license evidence: https://dl.google.com/android/repository/repository2-1.xml. Package-level/direct-dependency record only; does not enumerate transitive, bundled, generated, or native APK components.",
+      "versionInfo": "API 31"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-Android-NDK",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "Android NDK",
+      "sourceInfo": "Scope: Declared native build toolchain; package-wide SPDX license not established. Official license evidence: https://developer.android.com/ndk/downloads. Package-level/direct-dependency record only; does not enumerate transitive, bundled, generated, or native APK components.",
+      "versionInfo": "r28c (28.2.13676358)"
+    }
+  ],
+  "relationships": [
+    {
+      "relatedSpdxElement": "SPDXRef-Package-CPython",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-Kivy",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-python-for-android",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-Buildozer",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-Cython",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-setuptools",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-Ruff",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-Android-SDK-Platform",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-Android-NDK",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    }
+  ],
+  "spdxVersion": "SPDX-2.3"
+}

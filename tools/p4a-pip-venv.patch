@@ -1,0 +1,17 @@
+diff --git a/pythonforandroid/build.py b/pythonforandroid/build.py
+index d88fdb1..2e83cb0 100644
+--- a/pythonforandroid/build.py
++++ b/pythonforandroid/build.py
+@@ -871 +871,3 @@ def run_pymodules_install(ctx, arch, modules, project_dir=None,
+-        shprint(host_python, '-m', 'venv', 'venv')
++        # Clear any previous partial environment and avoid a pip self-upgrade.
++        # An interrupted self-upgrade can leave pip's files mixed across versions.
++        shprint(host_python, '-m', 'venv', '--clear', 'venv')
+@@ -873 +875 @@ def run_pymodules_install(ctx, arch, modules, project_dir=None,
+-        # Prepare base environment and upgrade pip:
++        # Prepare the base environment:
+@@ -876,4 +877,0 @@ def run_pymodules_install(ctx, arch, modules, project_dir=None,
+-        info('Upgrade pip to latest version')
+-        shprint(sh.bash, '-c', (
+-            "source venv/bin/activate && pip install -U pip"
+-        ), _env=copy.copy(base_env))

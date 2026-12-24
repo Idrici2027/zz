@@ -1,0 +1,36 @@
+name: Python tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install pinned development tools
+        run: python -m pip install -r requirements-dev.txt
+      - name: Lint Python sources
+        run: ruff check main.py agentz tests tools
+      - name: Check Python formatting
+        run: ruff format --check main.py agentz tests tools
+      - name: Run standard-library tests
+        run: python -m unittest discover -s tests -v
+      - name: Compile authored Python files
+        run: python -m compileall -q main.py agentz tests tools
+      - name: Scan for common accidental secret patterns
+        run: python tools/scan_secrets.py
