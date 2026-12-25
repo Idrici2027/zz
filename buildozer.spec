@@ -7,7 +7,7 @@ source.dir = .
 source.include_exts = py,md,ttf,txt
 source.exclude_dirs = .git,.venv,venv,tests,tools,bin,.buildozer,__pycache__
 version = 0.1.0
-requirements = python3==3.12.3,hostpython3==3.12.3,kivy==2.3.1,pyjnius,android,openssl,certifi
+requirements = python3,kivy==2.3.1,pyjnius,android,openssl,certifi
 orientation = portrait
 fullscreen = 0
 
@@ -18,7 +18,7 @@ android.ndk = 28c
 # Galaxy J7 Prime (SM-G610F) runs a 32-bit Android system on a 64-bit CPU.
 # cryptography is not packaged: AES-GCM uses the Android platform cipher.
 android.archs = armeabi-v7a
-android.permissions = INTERNET
+android.permissions = INTERNET,WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE
 android.allow_backup = False
 # Use the Kivy-2.3.1-compatible p4a revision with the tracked pip/venv compatibility patch.
 p4a.branch = develop
