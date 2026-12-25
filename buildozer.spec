@@ -18,7 +18,7 @@ android.ndk = 28c
 # Galaxy J7 Prime (SM-G610F) runs a 32-bit Android system on a 64-bit CPU.
 # cryptography is not packaged: AES-GCM uses the Android platform cipher.
 android.archs = armeabi-v7a
-android.permissions = INTERNET,WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE
+android.permissions = INTERNET, READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE
 android.allow_backup = False
 # Use the Kivy-2.3.1-compatible p4a revision with the tracked pip/venv compatibility patch.
 p4a.branch = develop
