@@ -7,7 +7,7 @@ source.dir = .
 source.include_exts = py,md,ttf,txt
 source.exclude_dirs = .git,.venv,venv,tests,tools,bin,.buildozer,__pycache__
 version = 0.1.0
-requirements = python3,kivy==2.3.1,pyjnius,android,openssl,certifi
+requirements = python3==3.12.3,hostpython3==3.12.3,kivy==2.3.1,pyjnius,android,openssl,certifi
 orientation = portrait
 fullscreen = 0
 
